@@ -32,7 +32,7 @@ console.table(
     answered: `${row.answered} of ${row.planned}`,
     "readable JSON": row.readable,
     "passed all checks": row.accepted,
-    "median seconds": row.medianSeconds?.toFixed(1) ?? "n/a",
+    "median seconds": cut(row.medianSeconds, 1),
     "failed calls": row.failedCalls,
   })),
 );

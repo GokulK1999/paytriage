@@ -36,6 +36,8 @@ Each model explains the same 30 messages: 20 with one defect and 10 with several
 
 A grounding check proves that IDs, elements, codes and numbers came from the findings. It cannot prove that ordinary sentences are true.
 
+Reading the saved answers showed this in practice. For case-081, `liquid/lfm-3-1.7b:free` asked for an IBAN with a "three-letter country code". The right length is two letters. The checks look at numbers written as digits, so this answer passed.
+
 ## The judge
 
 A third model grades each answer from 1 to 5 on three questions: is it faithful to the findings, is it clear, and is the fix useful? It also grades our fixed text, which shows whether a model improves on no model at all. The answers are shuffled and have no names.

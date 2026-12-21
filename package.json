@@ -15,6 +15,7 @@
     "dev:api": "tsx watch --env-file-if-exists=.env apps/api/src/server.ts",
     "dev:web": "npm run dev -w @paytriage/web",
     "build:web": "npm run build -w @paytriage/web",
+    "build:api": "npm run build -w @paytriage/api",
     "test": "vitest run",
     "test:watch": "vitest",
     "typecheck": "tsc --noEmit && tsc --noEmit -p apps/web",

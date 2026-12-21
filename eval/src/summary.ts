@@ -1,43 +1,8 @@
 import type { Answer } from "./answers";
 import type { FailedCall } from "./caller";
 import { CRITERIA, JUDGE_VERSION, TEMPLATE, type Judgement } from "./judge";
+import type { JudgeRow, ModelRow, Summary } from "./summary-types";
 import type { ValidatorResult } from "./validator-eval";
-
-export interface ModelRow {
-  readonly model: string;
-  readonly answered: number;
-  readonly planned: number;
-  /** Answers that were valid JSON in the required form. */
-  readonly readable: number;
-  /** Answers that passed every check at the first try. */
-  readonly accepted: number;
-  /** How many answers had each kind of problem. One answer can have several. */
-  readonly problems: Readonly<Record<string, number>>;
-  readonly medianSeconds: number | null;
-  /** Calls that were refused or failed, so gave no answer to measure. */
-  readonly failedCalls: number;
-}
-
-export interface JudgeRow {
-  readonly source: string;
-  readonly graded: number;
-  readonly faithful: number | null;
-  readonly clear: number | null;
-  readonly useful: number | null;
-}
-
-export interface Summary {
-  readonly generatedAt: string;
-  readonly seed: number;
-  readonly promptVersion: string;
-  readonly firstAnswerAt: string | null;
-  readonly lastAnswerAt: string | null;
-  /** False until every planned answer and grade exists. */
-  readonly complete: boolean;
-  readonly validator: ValidatorResult;
-  readonly models: readonly ModelRow[];
-  readonly judge: { readonly model: string; readonly version: string; readonly unusable: number; readonly rows: readonly JudgeRow[] } | null;
-}
 
 export interface SummaryInput {
   readonly generatedAt: string;
@@ -79,6 +44,9 @@ export function summarise(input: SummaryInput): Summary {
       problems,
       medianSeconds: median(own.map((row) => row.ms / 1000)),
       failedCalls: input.failures.filter((row) => row.purpose === "answer" && row.model === model).length,
+      answers: own
+        .map(({ caseId, outcome, ms }) => ({ caseId, outcome, seconds: ms / 1000 }))
+        .toSorted((a, b) => a.caseId.localeCompare(b.caseId)),
     };
   });
 
@@ -101,6 +69,7 @@ export function summarise(input: SummaryInput): Summary {
     generatedAt: input.generatedAt,
     seed: input.seed,
     promptVersion: input.promptVersion,
+    caseIds: input.caseIds,
     firstAnswerAt: times[0] ?? null,
     lastAnswerAt: times.at(-1) ?? null,
     complete:

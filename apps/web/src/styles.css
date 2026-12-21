@@ -15,6 +15,7 @@
   --error-soft: #fbeceb;
   --warning: #8a5a00;
   --warning-soft: #fbf2df;
+  --passed: #4c5f70;
   --xml-name: #1f4e79;
   --xml-value: #7a3e00;
 
@@ -45,6 +46,7 @@
   --error-soft: #3a2324;
   --warning: #e3b45f;
   --warning-soft: #362c1b;
+  --passed: #93a4b4;
   --xml-name: #94bfe6;
   --xml-value: #e0b184;
 }
@@ -67,7 +69,8 @@
     --error-soft: #3a2324;
     --warning: #e3b45f;
     --warning-soft: #362c1b;
-    --xml-name: #94bfe6;
+    --passed: #93a4b4;
+  --xml-name: #94bfe6;
     --xml-value: #e0b184;
   }
 }
@@ -828,6 +831,205 @@ kbd {
 .lanes section + section {
   border-top-color: var(--accent);
   border-left: 1px solid var(--line);
+}
+
+/* Evaluation */
+
+.prose h3 {
+  margin-top: var(--s6);
+}
+
+.columns h3,
+.lanes h3 {
+  margin-top: 0;
+}
+
+.prose .message.partial {
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--warning);
+}
+
+.prose details {
+  margin-top: var(--s4);
+}
+
+.prose summary {
+  cursor: pointer;
+  color: var(--accent);
+}
+
+.prose tbody th {
+  background: none;
+  color: var(--text);
+  font: 13px/1.6 var(--mono);
+}
+
+.prose blockquote {
+  max-width: 68ch;
+  margin: var(--s3) 0 0;
+  padding: var(--s1) var(--s4);
+  border-left: 3px solid var(--line);
+}
+
+th.number,
+td.number {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s4);
+}
+
+.prose .legend {
+  padding: 0;
+  list-style: none;
+}
+
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.chart-row {
+  display: grid;
+  grid-template-columns: 290px minmax(0, 1fr);
+  align-items: center;
+  gap: var(--s2) var(--s4);
+  margin-top: var(--s3);
+}
+
+.chart-label {
+  display: grid;
+}
+
+.chart-label span:last-child {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(15, minmax(0, 32px));
+  gap: 3px;
+}
+
+.cell {
+  aspect-ratio: 1;
+  border: 1px solid var(--control-line);
+  border-radius: 2px;
+}
+
+.legend .cell {
+  width: 14px;
+}
+
+.cell.passed {
+  border-color: var(--passed);
+  background: var(--passed);
+}
+
+/* The stripe tells it apart without colour. */
+.cell.rejected {
+  border-color: var(--error);
+  background: linear-gradient(135deg, transparent 44%, var(--error) 44% 56%, transparent 56%), var(--error-soft);
+}
+
+.strip {
+  position: relative;
+  height: 40px;
+  margin-inline: 8px;
+  border-bottom: 1px solid var(--control-line);
+}
+
+.strip i {
+  position: absolute;
+}
+
+.tick {
+  top: 0;
+  bottom: 0;
+  border-left: 1px solid var(--line);
+}
+
+.dot {
+  top: 14px;
+  width: 12px;
+  height: 12px;
+  margin-left: -6px;
+  border: 1px solid var(--page);
+  border-radius: 50%;
+  background: var(--passed);
+  opacity: 0.75;
+}
+
+.dot:hover {
+  opacity: 1;
+  outline: 2px solid var(--accent);
+}
+
+.median {
+  top: 4px;
+  bottom: 4px;
+  border-left: 3px solid var(--accent);
+  margin-left: -1px;
+}
+
+.axis {
+  margin-top: var(--s1);
+}
+
+.strip-axis {
+  position: relative;
+  grid-column: 2;
+  height: 20px;
+  margin-inline: 8px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.strip-axis span {
+  position: absolute;
+  transform: translateX(-50%);
+}
+
+.judge td {
+  min-width: 130px;
+  font-variant-numeric: tabular-nums;
+}
+
+.judge td.number {
+  min-width: 0;
+}
+
+.score {
+  position: relative;
+  display: block;
+  height: 10px;
+  margin: 2px 5px 0;
+  background: linear-gradient(var(--line), var(--line)) center / 100% 2px no-repeat;
+}
+
+.score i {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  margin-left: -5px;
+  border-radius: 50%;
+  background: var(--passed);
+}
+
+@media (max-width: 700px) {
+  .chart-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .strip-axis {
+    grid-column: 1;
+  }
 }
 
 /* Below this width the panels stack: findings first, then the message. */

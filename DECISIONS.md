@@ -101,3 +101,15 @@ If the counts are lost, OpenRouter's own 50 a day is still the final stop, and t
 - **B. An editor library such as CodeMirror.** Editing and highlighting in one place, but a large dependency for a page where people mostly read.
 
 The first version drew everything. A 176 KB test message took 32 seconds to open in a headless browser. It now draws only the lines near the visible part, at most 2,000 characters of one line, and 100 table rows at a time. The same test takes about 0.4 seconds.
+
+## D19. How long the API waits for a model: Accepted (A)
+
+- **A. 45 seconds for each call and 2 minutes in total (recommended).** Of the first 43 answers in the evaluation, 42 arrived within 35 seconds and one took 72. The page shows the standard text's place as loading, and says when the wait is long.
+- **B. 30 seconds for each call, the first setting.** That was a guess. It would have cut off 4 of those 43 answers.
+
+## D20. How the API is packaged: Accepted (A)
+
+- **A. A Docker image (recommended).** CI builds the same image that Render runs, and starts it to check that it answers. It would also run on other hosts.
+- **B. Render's own Node environment.** Faster builds and no Dockerfile, but nothing tests that exact setup before it goes live.
+
+Cloudflare now points new projects to Workers instead of Pages. Pages is still supported, and needs no extra configuration file for static files, so D6 stays as it is.

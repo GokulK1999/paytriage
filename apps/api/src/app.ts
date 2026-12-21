@@ -35,6 +35,12 @@ const triageBody = z.strictObject({
 /** JSON escaping can make the XML longer, so this is larger than the XML limit itself. */
 const BODY_LIMIT = DEFAULT_LIMITS.maxBytes * 2 + 64 * 1024;
 
+/**
+ * Of the first 43 answers in our evaluation, 42 arrived within 35 seconds and one took 72.
+ * Waiting longer for a rare slow answer is worse for the user than trying the next model.
+ */
+const MODEL_TIMEOUT_MS = 45_000;
+
 /** Builds the server without opening a port, so tests can call it directly. */
 export async function buildApp(options: AppOptions): Promise<FastifyInstance> {
   // Fastify logs the method, URL and status. It does not log bodies, and we never add them.
@@ -45,6 +51,13 @@ export async function buildApp(options: AppOptions): Promise<FastifyInstance> {
     trustProxy: (_address, hop) => hop < (options.trustedProxies ?? 0),
   });
   const cache = new RecentCache<readonly Explanation[]>(200);
+
+  // Shows how many proxies the host really uses, which is the right value for TRUSTED_PROXIES.
+  // Only the number is logged, never the addresses.
+  app.addHook("onRequest", async (request) => {
+    const forwarded = String(request.headers["x-forwarded-for"] ?? "");
+    request.log.info({ forwardedAddresses: forwarded ? forwarded.split(",").length : 0 }, "proxies");
+  });
 
   await app.register(cors, { origin: [...options.webOrigins], methods: ["GET", "POST"] });
   await app.register(rateLimit, { max: 60, timeWindow: "1 minute" });
@@ -104,8 +117,8 @@ export async function buildApp(options: AppOptions): Promise<FastifyInstance> {
       client,
       models,
       allowCall: () => budget.take(),
-      timeoutMs: 30_000,
-      deadlineMs: 60_000,
+      timeoutMs: MODEL_TIMEOUT_MS,
+      deadlineMs: 120_000,
     });
     // Do not keep the fixed text, or a short outage would last as long as the cache.
     if (explanations.some((item) => item.source !== "template")) cache.set(key, explanations);

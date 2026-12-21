@@ -1,10 +1,12 @@
 import { useEffect, useState } from "react";
+import { Evaluation } from "./pages/Evaluation";
 import { HowItWorks } from "./pages/HowItWorks";
 import { THEMES, savedTheme, saveTheme, type Theme } from "./theme";
 import { Workbench } from "./workbench/Workbench";
 
 const PAGES = [
   { hash: "#/", label: "Triage" },
+  { hash: "#/evaluation", label: "Evaluation" },
   { hash: "#/how-it-works", label: "How it works" },
 ] as const;
 
@@ -61,6 +63,11 @@ export function App() {
       <main hidden={page.hash !== "#/"}>
         <Workbench active={page.hash === "#/"} />
       </main>
+      {page.hash === "#/evaluation" && (
+        <main>
+          <Evaluation />
+        </main>
+      )}
       {page.hash === "#/how-it-works" && (
         <main>
           <HowItWorks />

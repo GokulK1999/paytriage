@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# The jobs only read the code. No secrets are used, and no model is called.
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - name: The generated messages match the committed ones
+        run: npm run eval:data && git diff --exit-code eval/dataset
+      - name: The validator finds every mistake that its rules cover
+        run: npm run eval
+      - run: npm run build:web
+
+  api-image:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - run: docker build --tag paytriage .
+      - name: The container starts and finds a problem
+        run: |
+          docker run --detach --name api --publish 3001:3001 paytriage
+          curl --silent --fail --retry 10 --retry-all-errors --retry-delay 1 http://localhost:3001/api/health
+          jq --raw-input --slurp '{xml: .}' samples/bic-too-short.xml |
+            curl --silent --fail --header 'Content-Type: application/json' --data @- http://localhost:3001/api/triage |
+            jq --exit-status '.findings[0].ruleId == "BIC-001"'
+      - if: failure()
+        run: docker logs api
