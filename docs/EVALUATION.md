@@ -10,7 +10,7 @@ This page describes the method. The numbers are in `eval/results/summary.json`, 
 |---|---|---|
 | Ordinary valid messages | 8 | False alarms |
 | Valid messages close to a limit | 12 | False alarms from careless rules |
-| One defect | 60 | Every rule at least once, except the two size limits |
+| One defect | 60 | Every rule at least once, except the two size limits (PARSE-003 and PARSE-004), which have unit tests |
 | Several defects | 12 | Defects that could hide each other |
 | Defects that no rule covers | 8 | Known gaps |
 

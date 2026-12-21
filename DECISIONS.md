@@ -72,3 +72,15 @@ The grounding check rejects any element name, code or longer number that was not
 ## D13. The judge grades all answers to a message in one call
 
 It sees both models' answers and our fixed text together, shuffled and unnamed. This needs 30 calls instead of 90, which matters with 50 free calls a day, and it lets us ask whether a model beats no model at all. The cost is that answers may be graded against each other instead of on their own.
+
+## D14. Where the limits are counted: Accepted (A)
+
+- **A. In the server's memory (recommended).** No extra service, and easy to test. A restart sets the counts back to zero, and it works only while there is one server.
+- **B. In a shared store such as Redis.** Survives restarts and works with several servers. It adds a service to run and secure, which one free server does not need.
+
+If the counts are lost, OpenRouter's own 50 a day is still the final stop, and the account has no credits to spend.
+
+## D15. The API takes the message, not the findings: Accepted (A)
+
+- **A. Send the XML to `/api/explain` and validate it again (recommended).** The model can only be asked about findings that our own validator produced. Validating twice costs a few milliseconds.
+- **B. Send the findings the browser already has.** Smaller requests, but anyone could send invented findings, or use our key to ask the model anything.

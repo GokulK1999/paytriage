@@ -1,4 +1,4 @@
-export { ModelError, OpenRouterClient, type FailureKind, type ModelClient, type ModelConfig } from "./client";
+export { ModelError, OpenRouterClient, type FailureKind, type ModelClient, type ModelConfig, type ResponseFormat } from "./client";
 export { parseModels } from "./config";
 export { checkAnswer, explain, templateFor, type Attempt, type CheckedAnswer, type ExplainOptions, type ExplainResult, type Explanation } from "./explain";
 export { checkGrounding, type GroundingProblem } from "./grounding";
