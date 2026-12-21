@@ -1,0 +1,9 @@
+{
+  "name": "@paytriage/explain",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": "./src/index.ts",
+  "dependencies": { "@paytriage/core": "*", "zod": "^4.6.7" },
+  "devDependencies": { "@paytriage/fixtures": "*" }
+}

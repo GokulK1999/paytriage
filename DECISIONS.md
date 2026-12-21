@@ -60,3 +60,11 @@ An IBAN with a space would also have the wrong length and fail the checksum. Rep
 ## D10. Reference data is generated from packages
 
 IBAN lengths and currencies come from `ibantools` and `currency-codes`, through a script that records versions and dates. The packages are development tools only, so the running code does not depend on them.
+
+## D11. The model is told what each rule means
+
+The prompt includes a fixed, human-readable meaning for each rule. Without it, the model would explain rules from memory, and small free models are unreliable about ISO 20022 details. The cost is that the model adds less of its own, so the evaluation should compare model answers with the fixed text to see whether the model helps at all.
+
+## D12. Strict matching of terms
+
+The grounding check rejects any element name, code or longer number that was not supplied, even if it is correct. Some good answers will be rejected and retried. For payments, a false rejection costs a few seconds, while an invented account number could cost money.

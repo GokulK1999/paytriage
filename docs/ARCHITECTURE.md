@@ -33,7 +33,7 @@ It checks that:
 - every finding ID in the response was produced by the validator;
 - every finding is explained exactly once;
 - the suggested fix is one of the fix kinds the rule allows, and points at the same element as the finding;
-- any XML element name or code mentioned in the text appears in the facts supplied for that finding.
+- any XML element name, short code or number of two or more digits in the text was supplied to the model for that finding.
 
 It cannot prove that every sentence is true. A model could cite a valid ID and still describe it wrongly in ordinary words. The evaluation measures how often that happens, and the UI always shows the validator's own description beside the model's text.
 
@@ -68,6 +68,7 @@ type FixKind =
 interface Finding {
   id: string;            // "AMT-003#1": rule ID plus its order in the document
   ruleId: string;        // "AMT-003"
+  title: string;
   severity: Severity;
   path: string;          // XPath of the element, or of the parent if it is missing
   line: number;          // 1-based
@@ -80,12 +81,12 @@ interface Explanation {
   findingId: string;
   explanation: string;
   fix: { kind: FixKind; path: string; text: string };
+  source: string;        // a model ID, or "template"
 }
 
-interface TriageResult {
-  findings: Finding[];
-  explanations: Explanation[];
-  source: { kind: "model"; model: string } | { kind: "template"; reason: string };
+interface ExplainResult {
+  explanations: Explanation[];                  // one per finding, same order
+  attempts: { model: string; outcome: string }[]; // every call made, for the log and the evaluation
 }
 
 interface TriageRequest {
@@ -94,7 +95,21 @@ interface TriageRequest {
 }
 ```
 
+The model receives an ID, the rule's title and fixed meaning, the severity, a path, the facts and the allowed fixes. It does not receive `description`, because that can quote the message.
+
 `confirm_with_sender` matters. For a failed IBAN checksum, the tool must never propose a "corrected" account number. A new number that passes the checksum can belong to someone else.
+
+## When a model call fails
+
+| Failure | What happens |
+|---|---|
+| Timeout, network error, server error, empty answer | Wait, doubling each time with jitter, and try the same model again |
+| Provider is busy (429) | Wait if it asks for 8 seconds or less, otherwise use the next model at once |
+| Our own OpenRouter quota is used up (429) | Stop calling, because every free model shares it |
+| Invalid JSON, wrong shape, failed grounding check | Ask again, saying which check failed |
+| Model cannot serve the request | Next model |
+| Key, credit or permission problem | Stop calling, because every model would fail |
+| All attempts, the total time or the daily cap used up | Fixed text from `rule-notes.ts` |
 
 ## Security
 
