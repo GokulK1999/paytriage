@@ -40,6 +40,9 @@ export function App() {
             </a>
           ))}
         </nav>
+        <a className="source" href="https://github.com/GokulK1999/paytriage">
+          Source code
+        </a>
         <label className="theme">
           Theme
           <select

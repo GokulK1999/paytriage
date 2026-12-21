@@ -1,5 +1,7 @@
 # Plan
 
+This is the plan from Stage 0, kept as a record. The README shows the current state.
+
 A session is about two hours of my time spent reading, running and explaining the code. The session counts are planning guesses, not commitments.
 
 | Stage | Result | Sessions |

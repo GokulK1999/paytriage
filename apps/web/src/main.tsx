@@ -6,9 +6,11 @@ import "./styles.css";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { App } from "./App";
+import { wakeApi } from "./lib/api";
 import { applyTheme, savedTheme } from "./theme";
 
 applyTheme(savedTheme());
+wakeApi();
 const root = document.getElementById("root");
 if (root) {
   createRoot(root).render(

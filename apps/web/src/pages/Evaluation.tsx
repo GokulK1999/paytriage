@@ -9,8 +9,24 @@ export function Evaluation({ summary = committed }: { summary?: Summary | undefi
   return (
     <div className="prose">
       <h1>How well does it work?</h1>
-      {summary ? <Results summary={summary} /> : <p>There are no saved results yet. Run “npm run eval:report”.</p>}
+      {summary ? <Results summary={summary} /> : <NotFinished />}
     </div>
+  );
+}
+
+function NotFinished() {
+  return (
+    <>
+      <p>
+        The evaluation is not finished, so there are no results here yet. It compares two free models on 30 broken
+        messages, and a free account allows only 50 calls a day.
+      </p>
+      <p>
+        You can read{" "}
+        <a href="https://github.com/GokulK1999/paytriage/blob/main/docs/EVALUATION.md">how it works and what it cannot show</a>
+        .
+      </p>
+    </>
   );
 }
 

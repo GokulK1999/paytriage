@@ -77,6 +77,9 @@ export function HowItWorks() {
       <ul>
         <li>It is not full schema validation. A message with no findings can still be rejected by a bank.</li>
         <li>
+          Payment schemes and SWIFT’s CBPR+ have stricter rules of their own. PayTriage does not check those.
+        </li>
+        <li>
           The rules have not yet been compared with the official ISO 20022 documents. They come from published bank and
           scheme guides, reference data and general knowledge.
         </li>

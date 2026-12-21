@@ -1,6 +1,11 @@
 # Deployment
 
-The web app is a set of static files on Cloudflare Pages. The API is a container on Render. Both use a free plan.
+| Part | Address | Host |
+|---|---|---|
+| Web app | https://paytriage.pages.dev | Cloudflare Pages, free plan |
+| API | https://paytriage-api.onrender.com/api/health | Render, free plan |
+
+The web app is a set of static files. The API is a container.
 
 Checked on 21 December 2026. The menus may have changed since.
 
@@ -8,7 +13,7 @@ Checked on 21 December 2026. The menus may have changed since.
 
 | Host | Limit | Effect |
 |---|---|---|
-| [Render](https://render.com/docs/free) | Sleeps after 15 minutes without a request and takes about a minute to wake | The first request for a model can be slow. The rules run in the browser, so findings appear at once. |
+| [Render](https://render.com/docs/free) | Sleeps after 15 minutes without a request and takes about a minute to wake | The first request for a model can be slow. The web app wakes the API when it opens, and the rules run in the browser, so findings appear at once. |
 | Render | 750 hours a month for each workspace | Enough for one service that never sleeps |
 | [Cloudflare Pages](https://developers.cloudflare.com/pages/platform/limits/) | 500 builds a month | Each push uses one |
 
@@ -36,7 +41,7 @@ Render sets `PORT` itself. Under Settings, set **Auto-Deploy** to **After CI Che
 
 ## 2. The web app on Cloudflare Pages
 
-In **Workers & Pages**, create a **Pages** project from the GitHub repository.
+In **Workers & Pages**, choose **Create app**, then **Continue to Pages** at the bottom of the page. Import the GitHub repository.
 
 | Setting | Value |
 |---|---|
@@ -54,8 +59,11 @@ Then put the Pages address into `WEB_ORIGINS` on Render. Without it, browsers bl
 
 The API limits requests for each visitor's address. Behind a host's proxies, every visitor seems to have the same address until `TRUSTED_PROXIES` is right. Render's documents do not give the number, so measure it:
 
-1. Open `/api/health` on the Render address.
-2. Find the newest log line with `"msg":"proxies"`. Set `TRUSTED_PROXIES` to its `forwardedAddresses` value.
+1. On the web app, press "Ask a model to explain". Do not use the health page or an older log line, because Render's own health checks skip the proxies and log 0.
+2. In Render's logs, find the newest line with `/api/explain` and note its `reqId`.
+3. Find the line with `"msg":"proxies"` and the same `reqId`. Set `TRUSTED_PROXIES` to its `forwardedAddresses` value.
+
+For this deployment the value was 3 on 22 December 2026. Measure it again if the hosting changes.
 
 A number that is too low makes visitors share one limit. A number that is too high lets a visitor fake an address and avoid the limit. The daily cap on model calls applies in both cases.
 

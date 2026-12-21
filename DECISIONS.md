@@ -1,6 +1,6 @@
 # Decisions
 
-All decisions below were accepted on 22 December 2026, before Stage 1. D4 may be revisited later, to store evaluation runs in PostgreSQL.
+D1 to D8 were accepted on 22 December 2026, before Stage 1. The others were added as the work went on. D4 may be revisited later, to store evaluation runs in PostgreSQL.
 
 ## D1. Repository structure: Accepted (A)
 
@@ -113,3 +113,10 @@ The first version drew everything. A 176 KB test message took 32 seconds to open
 - **B. Render's own Node environment.** Faster builds and no Dockerfile, but nothing tests that exact setup before it goes live.
 
 Cloudflare now points new projects to Workers instead of Pages. Pages is still supported, and needs no extra configuration file for static files, so D6 stays as it is.
+
+## D21. Waking the API: Accepted (A)
+
+- **A. The web app asks for `/api/health` as soon as it opens (recommended).** The free API takes about a minute to start, so it is often ready by the time a visitor asks for a model. No message is sent.
+- **B. Wait until the button is pressed.** Fewer requests, but nearly every first visitor would wait the full minute.
+
+A scheduled job that keeps the API awake all day was not considered fair use of a free plan.

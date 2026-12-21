@@ -58,8 +58,8 @@ Severity is a PayTriage choice throughout. The standard does not define it.
 - **A zero amount is valid under the schema**, which sets the minimum to 0. Only a negative amount breaks it. AMT-002 is labelled Policy because it also rejects zero.
 - **AMT-003 counts decimal places as written**, so `100.00` in yen is reported even though the value is whole.
 - **Schemes narrow the standard.** The US RTP schema for this same message allows only `SLEV`, `CLRG` and `USD`. A message can pass these rules and still be rejected by a scheme.
-- **CBPR+ rules are out of scope.** The app must say so.
-- **This is not full schema validation.** Only the parts listed here are modelled. Elements elsewhere are left alone and reported as "not checked".
+- **CBPR+ rules are out of scope.** The "How it works" page says so.
+- **This is not full schema validation.** Only the parts listed here are modelled. Elements elsewhere are left alone, and the app does not list them.
 - **Country and currency data is generated**, not typed, by `npm run reference-data`. IBAN lengths come from the `ibantools` package. The currency list is dated 25 June 2024, so newer currencies give a warning.
 
 ## Known gaps

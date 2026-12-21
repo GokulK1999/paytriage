@@ -43,9 +43,9 @@ const MODEL_TIMEOUT_MS = 45_000;
 
 /** Builds the server without opening a port, so tests can call it directly. */
 export async function buildApp(options: AppOptions): Promise<FastifyInstance> {
-  // Fastify logs the method, URL and status. It does not log bodies, and we never add them.
+  // Logs show the method, path and status. They never contain a message or a visitor's address.
   const app = Fastify({
-    logger: options.logger ?? false,
+    logger: options.logger ? { serializers: { req: ({ method, url }) => ({ method, url }) } } : false,
     bodyLimit: BODY_LIMIT,
     // Hop 0 is whoever connected to us. Trusting more hops than exist lets visitors fake their address.
     trustProxy: (_address, hop) => hop < (options.trustedProxies ?? 0),

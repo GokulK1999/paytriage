@@ -32,6 +32,14 @@ const TIMEOUT_MS = 180_000;
 /** Empty in development, where Vite passes /api on to the local API. */
 const API_URL: string = import.meta.env["VITE_API_URL"] ?? "";
 
+/**
+ * The free host stops the API when nobody uses it, and starting it takes about a minute.
+ * This starts it while the visitor is still reading. No message is sent, and the answer does not matter.
+ */
+export function wakeApi(): void {
+  fetch(`${API_URL}/api/health`).catch(() => undefined);
+}
+
 export async function askForExplanations(check: Check, signal: AbortSignal): Promise<readonly Explanation[]> {
   let response: Response;
   let body: unknown;

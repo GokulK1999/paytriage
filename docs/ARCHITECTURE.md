@@ -39,7 +39,7 @@ It checks that:
 
 It cannot prove that every sentence is true. A model could cite a valid ID and still describe it wrongly in ordinary words. The evaluation measures how often that happens, and the UI always shows the validator's own description beside the model's text.
 
-## Repository layout (planned)
+## Repository layout
 
 ```
 packages/core/     parser, rules, finding types. No network, no framework.
@@ -120,7 +120,7 @@ The model receives an ID, the rule's title and fixed meaning, the severity, a pa
 | XXE and entity expansion | Any DOCTYPE is rejected. The parser does not resolve custom entities. |
 | Very large or deeply nested input | Byte cap before parsing, then caps on depth and element count. |
 | Prompt injection through XML text | Raw message text is not sent to the model. Unexpected values are replaced by their length and type. |
-| Someone pastes real data | Visible notice, message bodies never logged or stored, values redacted before any model call. |
+| Someone pastes real data | Visible notice. Messages are not logged or stored, and neither are visitors' addresses in our own logs. The hosts may keep their own. Values are removed before any model call. |
 | Free quota used up by visitors | Per-IP rate limit, daily call cap, cached explanations, template fallback. |
 | Leaked API key | Key is read only by the API process. |
 
