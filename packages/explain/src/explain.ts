@@ -101,7 +101,7 @@ async function askModels(
       try {
         const signal = AbortSignal.timeout(Math.min(timeoutMs, remaining));
         const text = await client.complete(model, buildPrompt(findings, feedback), signal);
-        const checked = check(findings, text);
+        const checked = checkAnswer(findings, text);
         attempts.push({ model: model.id, outcome: checked.outcome });
         if (checked.response) return { model: model.id, response: checked.response };
         feedback = checked.feedback;
@@ -129,10 +129,18 @@ async function askModels(
   return undefined;
 }
 
-function check(
-  findings: readonly ModelFinding[],
-  text: string,
-): { outcome: Outcome; response?: ModelResponse; feedback?: string } {
+export interface CheckedAnswer {
+  readonly outcome: Outcome;
+  /** Set only when the answer passed every check. */
+  readonly response?: ModelResponse;
+  /** Set when the answer had the right form, even if a grounding check failed. */
+  readonly parsed?: ModelResponse;
+  readonly problems?: readonly GroundingProblem[];
+  readonly feedback?: string;
+}
+
+/** Runs every check on a model's raw answer. Also used by the evaluation, so both measure the same thing. */
+export function checkAnswer(findings: readonly ModelFinding[], text: string): CheckedAnswer {
   let json: unknown;
   try {
     // Some models wrap JSON in a Markdown code block even when told not to.
@@ -148,9 +156,9 @@ function check(
   const [first] = problems;
   if (first) {
     const feedback = problems.map(({ code, detail }) => `${code.replaceAll("_", " ")} (${detail})`).join(", ");
-    return { outcome: first.code, feedback };
+    return { outcome: first.code, feedback, parsed: parsed.data, problems };
   }
-  return { outcome: "accepted", response: parsed.data };
+  return { outcome: "accepted", response: parsed.data, parsed: parsed.data };
 }
 
 /** The fixed text for a finding. Needs no network. */

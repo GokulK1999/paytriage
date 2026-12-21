@@ -25,4 +25,14 @@ export default tseslint.config(
       ],
     },
   },
+  {
+    // Labels must come from the defect that was planted, never from the code being measured.
+    files: ["eval/src/generator/**/*.ts"],
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        { patterns: [{ group: ["@paytriage/core", "@paytriage/explain"], message: "The generator must not see the validator." }] },
+      ],
+    },
+  },
 );

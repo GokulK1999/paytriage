@@ -2,7 +2,7 @@
 
 PayTriage will take a failed or rejected ISO 20022 payment message (starting with pacs.008 XML), find what is wrong, explain it in plain English and suggest a fix.
 
-**Status: in progress.** The parser, validator and explanation layer work from the command line. The evaluation, API and web app are not built yet.
+**Status: in progress.** The parser, validator, explanation layer and evaluation work from the command line. The model evaluation has not been completed, and the API and web app are not finished.
 
 ## Quick start
 
@@ -28,6 +28,7 @@ Deterministic code detects problems. The language model only explains findings t
 
 - [Architecture and data model](docs/ARCHITECTURE.md)
 - [Validation rules](docs/RULES.md)
+- [Evaluation method](docs/EVALUATION.md)
 - [Plan](docs/PLAN.md)
 - [Decisions](DECISIONS.md)
 - [How AI was used](AI_USAGE.md)

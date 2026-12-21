@@ -1,0 +1,12 @@
+{
+  "name": "@paytriage/eval",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@paytriage/core": "*",
+    "@paytriage/explain": "*",
+    "@paytriage/fixtures": "*",
+    "zod": "^4.6.7"
+  }
+}

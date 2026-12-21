@@ -7,7 +7,8 @@
     "node": ">=22.13"
   },
   "workspaces": [
-    "packages/*"
+    "packages/*",
+    "eval"
   ],
   "scripts": {
     "test": "vitest run",
@@ -18,7 +19,13 @@
     "triage": "tsx scripts/triage.ts",
     "models": "tsx scripts/models.ts",
     "samples": "tsx scripts/write-samples.ts",
-    "reference-data": "tsx scripts/generate-reference-data.ts"
+    "reference-data": "tsx scripts/generate-reference-data.ts",
+    "eval:data": "tsx eval/src/cli/write-dataset.ts",
+    "eval": "tsx eval/src/cli/validator.ts",
+    "eval:models": "tsx eval/src/cli/models.ts",
+    "eval:judge": "tsx eval/src/cli/judge.ts",
+    "eval:report": "tsx eval/src/cli/report.ts",
+    "diagnose": "tsx scripts/diagnose.ts"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

@@ -16,11 +16,7 @@ A session is about two hours of my time spent reading, running and explaining th
 
 ## Evaluation design
 
-- 100 messages from a fixed seed: 20 valid, 80 broken. The generator applies a known defect, and the label comes from that defect, never from the validator.
-- The generator must not import the validator.
-- **Known weakness:** the same author writes the defects and the rules, so high precision and recall are expected and prove little alone. To offset this, the set includes near-miss valid messages, messages with several defects, and defects the validator is known not to cover. Misses are reported.
-- Results per defect type always show the number of examples, because each type will have only a few.
-- The judge is a different model from those it scores. Its scores are weaker evidence, because a model judging a model can share its mistakes.
+See [EVALUATION.md](EVALUATION.md).
 
 ## Free-tier limits that shape the plan
 

@@ -50,7 +50,7 @@ One malformed tag produced several errors, so our parser must stop at the first.
 
 ## D8. Size of the LLM evaluation: Accepted (A)
 
-- **A. 30 broken messages.** About 120 calls for two models and a judge, so roughly three days on the free quota. The validator is still measured on all 100 messages.
+- **A. 30 broken messages.** About 120 calls for two models and a judge, so roughly three days on the free quota. (D13 later cut this to about 90.) The validator is still measured on all 100 messages.
 - **B. All 80 broken messages.** About 320 calls, so a week or more. The runner can resume, so A can grow into B.
 
 ## D9. One finding per cause
@@ -68,3 +68,7 @@ The prompt includes a fixed, human-readable meaning for each rule. Without it, t
 ## D12. Strict matching of terms
 
 The grounding check rejects any element name, code or longer number that was not supplied, even if it is correct. Some good answers will be rejected and retried. For payments, a false rejection costs a few seconds, while an invented account number could cost money.
+
+## D13. The judge grades all answers to a message in one call
+
+It sees both models' answers and our fixed text together, shuffled and unnamed. This needs 30 calls instead of 90, which matters with 50 free calls a day, and it lets us ask whether a model beats no model at all. The cost is that answers may be graded against each other instead of on their own.

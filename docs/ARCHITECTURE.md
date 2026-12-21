@@ -44,12 +44,12 @@ packages/core/     parser, rules, finding types. No network, no framework.
 packages/explain/  prompt, redaction, model client, grounding check, templates
 apps/api/          HTTP server, limits, health endpoint
 apps/web/          React app
-eval/              seeded generator, runner, committed results
+eval/              seeded generator, scoring, model and judge runners, committed results
 samples/           synthetic messages with expected findings
 docs/
 ```
 
-`core` must not import from `explain`. Stage 1 adds a lint rule for this, so the design rule is enforced by the build.
+`core` must not import from `explain`, and the evaluation generator must not import `core`. Lint rules enforce both.
 
 ## Data model
 
