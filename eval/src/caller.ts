@@ -20,7 +20,7 @@ export interface CallerOptions {
 export class StopRun extends Error {}
 
 const GAP_MS = 4_000; // At most 15 requests a minute. OpenRouter allows 20.
-const TIMEOUT_MS = 90_000;
+const TIMEOUT_MS = 180_000;
 const MAX_WAIT_MS = 30_000;
 
 /** Sends one request at a time, at a steady pace, and gives up on a model that keeps failing. */

@@ -2,7 +2,7 @@
 
 PayTriage will take a failed or rejected ISO 20022 payment message (starting with pacs.008 XML), find what is wrong, explain it in plain English and suggest a fix.
 
-**Status: in progress.** The parser, validator, explanation layer and evaluation work from the command line, and the API runs locally. The model evaluation has not been completed, and there is no web app yet.
+**Status: in progress.** The parser, validator, explanation layer, API and triage screen run locally. The model evaluation has not been completed, its results page is not built, and nothing is deployed yet.
 
 ## Quick start
 
@@ -20,7 +20,7 @@ This uses fixed explanations and needs no key. To use a language model:
 2. Run `npm run models`, pick two models, and put them in `OPENROUTER_MODELS`.
 3. Run `npm run triage -- samples/several-problems.xml --explain`.
 
-To run the API on your machine, use `npm run dev:api` and open http://localhost:3001/api/health.
+To use the web app, run `npm run dev:web` and open http://localhost:5173. Checking messages works without anything else. The "Ask a model to explain" button also needs the API, so run `npm run dev:api` in a second Terminal window.
 
 ## The design rule
 

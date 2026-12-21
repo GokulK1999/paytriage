@@ -84,3 +84,20 @@ If the counts are lost, OpenRouter's own 50 a day is still the final stop, and t
 
 - **A. Send the XML to `/api/explain` and validate it again (recommended).** The model can only be asked about findings that our own validator produced. Validating twice costs a few milliseconds.
 - **B. Send the findings the browser already has.** Smaller requests, but anyone could send invented findings, or use our key to ask the model anything.
+
+## D16. Where the web app checks a message: Accepted (A)
+
+- **A. In the browser, with the same `core` package (recommended).** Findings appear at once, even while the free API is asleep, and the message is not sent anywhere until the user asks for a model. The API still checks the message itself (D15).
+- **B. In the API only.** A smaller page and one place that checks. But visitors would wait about a minute for a sleeping server before seeing anything.
+
+## D17. When a model is asked: Accepted (A)
+
+- **A. Only when the user presses a button (recommended).** The standard text is shown straight away. This saves the 50 free calls a day and makes sending the message a clear choice.
+- **B. Automatically for every message.** Shows off the model sooner, but uses up the quota on people who are only looking around.
+
+## D18. Our own XML viewer: Accepted (A)
+
+- **A. A small viewer written for this app (recommended).** It does one job: colour the XML, mark lines that have findings and move to them. Editing uses a plain text box.
+- **B. An editor library such as CodeMirror.** Editing and highlighting in one place, but a large dependency for a page where people mostly read.
+
+The first version drew everything. A 176 KB test message took 32 seconds to open in a headless browser. It now draws only the lines near the visible part, at most 2,000 characters of one line, and 100 table rows at a time. The same test takes about 0.4 seconds.

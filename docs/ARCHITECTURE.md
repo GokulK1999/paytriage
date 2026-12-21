@@ -12,7 +12,7 @@ If every model is down, detection still works in full. Only the wording of the e
 
 ```mermaid
 flowchart TD
-  UI["Web app (static host)"] -->|"XML + message IDs already seen"| API["API: size cap, rate limit"]
+  UI["Web app: runs the same parser and validator, shows standard text"] -->|"only when asked: XML + message IDs already seen"| API["API: size cap, rate limit"]
   API --> PARSE["Parser: rejects DOCTYPE, records line numbers"]
   PARSE --> VAL["Validator: fixed rules"]
   VAL -->|findings| RED["Redaction: facts only, no raw values"]
@@ -25,6 +25,8 @@ flowchart TD
   VAL -->|"findings, unchanged"| OUT
   OUT --> UI
 ```
+
+The browser and the API run the same `core` package (DECISIONS.md, D15 and D16). The web app compares the finding IDs in the API's answer with its own findings, and discards the answer if they differ.
 
 ## What the grounding check can and cannot prove
 
