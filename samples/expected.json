@@ -1,0 +1,120 @@
+[
+  {
+    "file": "valid-single.xml",
+    "title": "Valid single payment",
+    "expected": []
+  },
+  {
+    "file": "valid-batch.xml",
+    "title": "Valid batch of three payments",
+    "expected": []
+  },
+  {
+    "file": "iban-checksum.xml",
+    "title": "Two digits swapped in the debtor IBAN",
+    "expected": [
+      {
+        "ruleId": "ACCT-003",
+        "path": "/Document/FIToFICstmrCdtTrf/CdtTrfTxInf/DbtrAcct/Id/IBAN"
+      }
+    ]
+  },
+  {
+    "file": "bic-too-short.xml",
+    "title": "Creditor bank BIC is one character short",
+    "expected": [
+      {
+        "ruleId": "BIC-001",
+        "path": "/Document/FIToFICstmrCdtTrf/CdtTrfTxInf/CdtrAgt/FinInstnId/BICFI"
+      }
+    ]
+  },
+  {
+    "file": "yen-with-decimals.xml",
+    "title": "Yen amount with decimal places",
+    "expected": [
+      {
+        "ruleId": "AMT-003",
+        "path": "/Document/FIToFICstmrCdtTrf/CdtTrfTxInf/IntrBkSttlmAmt"
+      }
+    ]
+  },
+  {
+    "file": "total-mismatch.xml",
+    "title": "Group total does not match the batch",
+    "expected": [
+      {
+        "ruleId": "AMT-005",
+        "path": "/Document/FIToFICstmrCdtTrf/GrpHdr/TtlIntrBkSttlmAmt"
+      }
+    ]
+  },
+  {
+    "file": "missing-exchange-rate.xml",
+    "title": "Currency conversion without a rate",
+    "expected": [
+      {
+        "ruleId": "AMT-007",
+        "path": "/Document/FIToFICstmrCdtTrf/CdtTrfTxInf/XchgRate"
+      }
+    ]
+  },
+  {
+    "file": "impossible-date.xml",
+    "title": "Settlement on 30 February",
+    "expected": [
+      {
+        "ruleId": "DATE-002",
+        "path": "/Document/FIToFICstmrCdtTrf/GrpHdr/IntrBkSttlmDt"
+      }
+    ]
+  },
+  {
+    "file": "old-charge-code.xml",
+    "title": "SWIFT MT charge code used in an ISO 20022 message",
+    "expected": [
+      {
+        "ruleId": "CHG-001",
+        "path": "/Document/FIToFICstmrCdtTrf/CdtTrfTxInf/ChrgBr"
+      }
+    ]
+  },
+  {
+    "file": "several-problems.xml",
+    "title": "Batch with three separate problems",
+    "expected": [
+      {
+        "ruleId": "BIC-001",
+        "path": "/Document/FIToFICstmrCdtTrf/CdtTrfTxInf[1]/CdtrAgt/FinInstnId/BICFI"
+      },
+      {
+        "ruleId": "AMT-001",
+        "path": "/Document/FIToFICstmrCdtTrf/CdtTrfTxInf[2]/IntrBkSttlmAmt"
+      },
+      {
+        "ruleId": "ID-003",
+        "path": "/Document/FIToFICstmrCdtTrf/CdtTrfTxInf[3]/PmtId/UETR"
+      }
+    ]
+  },
+  {
+    "file": "doctype.xml",
+    "title": "Message with a DOCTYPE and an external entity",
+    "expected": [
+      {
+        "ruleId": "PARSE-002",
+        "path": "/"
+      }
+    ]
+  },
+  {
+    "file": "truncated.xml",
+    "title": "File cut off part-way through",
+    "expected": [
+      {
+        "ruleId": "PARSE-001",
+        "path": "/"
+      }
+    ]
+  }
+]

@@ -1,18 +1,18 @@
 # Decisions
 
-Status is **Proposed** until I accept it.
+All decisions below were accepted on 22 December 2026, before Stage 1. D4 may be revisited later, to store evaluation runs in PostgreSQL.
 
-## D1. Repository structure: Proposed
+## D1. Repository structure: Accepted (A)
 
 - **A. npm workspaces in one repository (recommended).** Shared types and one CI run. Slightly more setup.
 - **B. Separate API and web folders with their own installs.** Simpler to start, but the finding types get copied and drift apart.
 
-## D2. API framework: Proposed
+## D2. API framework: Accepted (A)
 
 - **A. Fastify (recommended).** Built-in body size limit, request injection for tests without opening a port, official rate-limit plugin.
 - **B. Express.** More widely known, but these parts have to be assembled.
 
-## D3. XML parser: Proposed
+## D3. XML parser: Accepted (A)
 
 - **A. saxes (recommended).** A streaming parser that reports the line of every element and does not resolve custom entities. The current release dates from November 2021, which is a maintenance risk. We contain it behind one small module.
 - **B. fast-xml-parser.** Actively maintained. It builds an object directly, and we would need extra work to map findings to exact lines.
@@ -28,22 +28,35 @@ Tested saxes 6.0.0 on Node 22.23.5 on 21 December 2026:
 
 One malformed tag produced several errors, so our parser must stop at the first.
 
-## D4. Duplicate detection and storage: Proposed
+## D4. Duplicate detection and storage: Accepted (A)
 
 - **A. No database (recommended).** The caller supplies the message IDs already seen. The browser keeps this list for the session and shows it. Rules stay pure functions, results are reproducible, and nothing a visitor pastes is stored.
 - **B. PostgreSQL on a free tier.** Closer to a real bank system and shows SQL skills. It adds a service that can expire, stores visitor data, and one visitor's test could flag another's message.
 
-## D5. Structural checks: Proposed
+## D5. Structural checks: Accepted (A)
 
 - **A. A hand-written model of the parts we check (recommended).** Clear errors, and every line can be explained in an interview. It is not full schema validation, and the app says so.
 - **B. Validate against the official XSD.** Complete, but error messages are hard to read and it needs a native or WebAssembly library. It could be added later as a cross-check in tests.
 
-## D6. Hosting: Proposed
+## D6. Hosting: Accepted (A)
 
 - **A. Cloudflare Pages for the UI, Render for the API (recommended).** The page loads at once even when the API is asleep. Needs a strict CORS setting.
 - **B. Render for both.** One deployment, but visitors wait about a minute for a blank page.
 
-## D7. Versions: Proposed
+## D7. Versions: Accepted (A, with one change)
 
-- **A. Node 24 and TypeScript 6.0 (recommended).** Node 24 is a long-term support release. The current `typescript-eslint` (8.77.0) accepts TypeScript below 6.1 only.
+- **A. Node 22.13 or later and TypeScript 6.0.** The plan said Node 24, but my machine has Node 22, which is also a long-term support release, and every tool we use supports it. The current `typescript-eslint` (8.77.0) accepts TypeScript below 6.1 only.
 - **B. Node 26 and TypeScript 7.** Newest, but linting with type information is not supported by that tool yet.
+
+## D8. Size of the LLM evaluation: Accepted (A)
+
+- **A. 30 broken messages.** About 120 calls for two models and a judge, so roughly three days on the free quota. The validator is still measured on all 100 messages.
+- **B. All 80 broken messages.** About 320 calls, so a week or more. The runner can resume, so A can grow into B.
+
+## D9. One finding per cause
+
+An IBAN with a space would also have the wrong length and fail the checksum. Reporting all three would bury the real problem, so each check runs only if the one before it passed. The cost is that a second fault in the same IBAN appears only after the first is fixed.
+
+## D10. Reference data is generated from packages
+
+IBAN lengths and currencies come from `ibantools` and `currency-codes`, through a script that records versions and dates. The packages are development tools only, so the running code does not depend on them.

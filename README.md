@@ -2,7 +2,17 @@
 
 PayTriage will take a failed or rejected ISO 20022 payment message (starting with pacs.008 XML), find what is wrong, explain it in plain English and suggest a fix.
 
-**Status: design only. There is no runnable code yet.**
+**Status: in progress.** The parser and validator work from the command line. The explanation layer, evaluation, API and web app are not built yet.
+
+## Quick start
+
+You need Node 22.13 or later.
+
+```
+npm install
+npm test
+npm run triage -- samples/several-problems.xml
+```
 
 ## The design rule
 
